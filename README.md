@@ -1,21 +1,37 @@
-# lagrangeSolverForFindingMatrixMultAlgorithms
-Find matrix multiplication algorithms with less than n^3 products, using a lagrange method
+# Lagrange Solver for Fast Matrix Multiplication Algorithms
 
-This python script implements the solver described in: 
+> [!TIP]
+> **Fair play:** Cloning or using this repo? Be a good sport and leave a **⭐ Star** on your way out — it keeps open-source karma balanced!
 
-V. Elser, "A network that learns Strassen multiplication", Journal of Machine Learning Research. 17, 2016.
+A Python implementation of a **Lagrange-based solver** for discovering fast bilinear matrix multiplication algorithms with fewer than \(n^3\) multiplications.
 
-https://www.researchgate.net/publication/301874145_A_Network_That_Learns_Strassen_Multiplication
+---
 
-It finds float solutions, if You are interested in integer solutions (matrics Wa, Wb, Wc from {-1, 0, 1}), have a look at:
+## Overview & Reference
 
-https://github.com/ubik80/searching-for-fast-MM-algorithms 
+This script (`strassen_nxn_Lagrange.py`) implements the continuous relaxation and Lagrange multiplier approach for learning Strassen-like matrix multiplication schemes, as introduced by Veit Elser:
 
-and
+* **Primary Paper:** V. Elser, *"A Network That Learns Strassen Multiplication"*, Journal of Machine Learning Research (JMLR), Vol. 17, 2016 — [Read on ResearchGate](https://researchgate.net)
+* **Output Format:** Discovers **floating-point** factor matrices \((W_a, W_b, W_c)\) satisfying the Brent equations for \(n \times n\) matrix multiplication.
 
-https://www.researchgate.net/publication/341942316_Searching_for_fast_matrix_multiplication_algorithms
+## Quickstart
 
-To find float solutions using the backpropagation algorithm and Cuda, have a look at:
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com
+   cd lagrangeSolverForFindingMatrixMultAlgorithms
+   ```
+2. **Run the solver:**
+   ```bash
+   python3 strassen_nxn_Lagrange.py
+   ```
 
-https://github.com/ubik80/findingFloatMatrixMultiplicationAlgorithmsCUDA
+## Related Repositories & Publications
 
+Explore other approaches for discovering fast matrix multiplication schemes in this suite:
+
+| Repository / Paper | Method | Solution Type |
+| :--- | :--- | :--- |
+| **[searching-for-fast-MM-algorithms](https://github.com)** | Backpropagation + Difference-Map / Heuristic Search (Python & C++) | **Discrete Integer** \(W_a, W_b, W_c \in \{-1, 0, 1\}\) |
+| **[findingFloatMatrixMultiplicationAlgorithmsCUDA](https://github.com)** | Massively Parallel Backpropagation (CUDA / C++) | **Continuous Float** (GPU-accelerated) |
+| **[ResearchGate Paper (2020)](https://researchgate.net)** | *Searching for fast matrix multiplication algorithms* | Theoretical & Empirical Study |
